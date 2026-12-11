@@ -1,20 +1,50 @@
-Question 4 (Leetcode 238 Product of Array Except Self):
+# Product of Array Except Self (LeetCode 238)
+
+## Brute Force
+
+For each index `i`, iterate through the entire array and multiply all elements `nums[j]` where `j != i`, storing the result in `res[i]`.
+
+Time Complexity: `O(n^2)` Space Complexity: `O(1)`
+
+```java
 class Solution {
     public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] res = new int[n];
+        for (int i = 0; i < n; i++) {
+            int prod = 1;
+            for (int j = 0; j < n; j++) {
+                if (i != j) {
+                    prod *= nums[j];
+                }
+            }
+            res[i] = prod;
+        }
+        return res;
+    }
+}
+```
 
+## Optimal Approach
+
+Perform two passes over `nums`. In the forward pass, store the running prefix product `pre` in `res[i]`. In the backward pass, multiply `res[i]` by the running suffix product `suf`. This avoids extra prefix/suffix arrays (excluding the output array `res`).
+
+Time Complexity: `O(n)` Space Complexity: `O(1)`
+
+```java
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
         int[] res = new int[n];
 
         int pre = 1;
-
-        for(int i = 0; i < n; i++){
+        for (int i = 0; i < n; i++) {
             res[i] = pre;
             pre *= nums[i];
         }
 
         int suf = 1;
-
-        for(int i = n - 1; i >= 0; i--){
+        for (int i = n - 1; i >= 0; i--) {
             res[i] *= suf;
             suf *= nums[i];
         }
@@ -22,3 +52,4 @@ class Solution {
         return res;
     }
 }
+```
