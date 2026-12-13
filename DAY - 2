@@ -1,0 +1,120 @@
+Question1: Leetcode 53:
+MaxSubArray:
+bruteforce:
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0; i < nums.length; i++) {
+            int sum = 0;
+            for(int j = i; j < nums.length; j++) {
+                sum = sum + nums[j];
+                maxSum = Math.max(maxSum, sum);
+            }
+        }
+        return maxSum;
+    }
+}
+
+optimal:
+class Solution {
+    public int maxSubArray(int[] nums) {
+
+        int maxSum = Integer.MIN_VALUE;
+        int currentSum = 0;
+
+        for(int num : nums){
+            currentSum += num;
+            maxSum = Math.max(currentSum,maxSum);
+
+            if(currentSum<0){
+                currentSum=0;
+            }
+        }
+        return maxSum;
+    }
+
+Question 2: LeetCode 169:
+Majority Element:
+bruteForce:
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+        for(int i = 0;i<n;i++){
+            int count = 0;
+            for(int j = 0; j<n;j++){
+                if(nums[i] == nums[j]){
+                    count++;
+                }
+            }
+            if(count > n/2){
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}
+
+Better:
+class Solution {
+    public int majorityElement(int[] nums) {
+        Arrays.sort(nums);
+        int n = nums.length;
+        return nums[n/2];
+    }
+}
+Optimal:
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+        int num = 0;
+        int count = 0;
+
+        for(int i = 0; i<n;i++){
+            if(count ==0){
+                num = nums[i];
+            }
+            if(num == nums[i]){
+                count++;
+            }else{
+                count--;
+            }
+        }
+        return num;
+    }
+}
+
+QUestion 3: LC 268:
+Missing Number:
+bruteforce:
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        for(int i = 0;i<=n;i++){
+             boolean found = false;
+            for(int j =0;j<n;j++){
+                if( nums[j] == i){
+                    found = true;
+                    break;
+                }
+                
+            }
+            if(!found){
+                    return i;
+                }
+        }
+        return -1;
+    }
+}
+Optimal:
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        int sum = 0;
+        for(int i =0; i<n;i++){
+            sum += nums[i];
+        }
+
+        int total = (n*(n+1))/2;
+        return total - sum;
+    }
+}
