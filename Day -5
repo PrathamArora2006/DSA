@@ -1,0 +1,109 @@
+Question - 1 
+Evaluate Reverse Polish Notation 
+LeetCode 150 
+Long Code
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        for (String c : tokens) {
+            if (c.equals("+")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(first + second);
+            } else if (c.equals("*")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(first * second);
+            } else if (c.equals("-")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second - first);
+            } else if (c.equals("/")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second / first);
+            } else {
+                st.push(Integer.parseInt(c));
+            }
+        }
+        return st.peek();
+    }
+}
+
+Short Code 
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        int first, second;
+        for (String c : tokens) {
+            if (c.equals("+")) {
+                st.push(st.pop() + st.pop());
+            } else if (c.equals("*")) {
+                st.push(st.pop() * st.pop());
+            } else if (c.equals("-")) {
+                first = st.pop();
+                second = st.pop();
+                st.push(second - first);
+            } else if (c.equals("/")) {
+                first = st.pop();
+                second = st.pop();
+                st.push(second / first);
+            } else {
+                st.push(Integer.parseInt(c));
+            }
+        }
+        return st.peek();
+    }
+}
+
+Question - 2
+Daily temperature
+LeetCode 739
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int n = temperatures.length;
+        Stack<Integer> st = new Stack<>();
+        int[] ans = new int[n];
+
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && temperatures[i] >= temperatures[st.peek()]) {
+                st.pop();
+            }
+            if (!st.isEmpty()) {
+                ans[i] = st.peek() - i;
+            }
+            st.push(i);
+        }
+        return ans;
+    }
+}
+
+Recursion 
+Question - 3
+Factorial of a Number 
+public class Main
+{
+    
+    static int factorial(int n) {
+        if(n == 0 || n == 1){
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }    
+    
+	public static void main(String[] args) {
+		int n = 5;
+		System.out.println(factorial(n));
+	}
+}
+
+Question - 4
+Fibonnaci Series 
+Leetcode 509 
+class Solution {
+    public int fib(int n) {
+        if(n == 0) return 0;
+        if(n == 1 || n == 2) return 1;
+       return fib(n - 1) + fib(n - 2); 
+    }
+}

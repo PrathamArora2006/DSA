@@ -1,0 +1,289 @@
+Question - 1
+Maximum Subarray 
+LeetCode - 53
+Brute 
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0; i < nums.length; i++) {
+            int sum = 0;
+            for(int j = i; j < nums.length; j++) {
+                sum = sum + nums[j];
+                maxSum = Math.max(maxSum, sum);
+            }
+        }
+        return maxSum;
+    }
+}
+
+Optimal 
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
+        for(int i = 0; i < nums.length; i++) {
+            sum = sum + nums[i];
+
+            if(sum > maxSum) {
+                maxSum = sum;
+            }
+            if(sum < 0){
+                sum = 0;
+            }
+        }
+        return maxSum;
+    }
+}
+
+Question - 2
+Majority Element - 1
+LeetCode - 169 
+Brute 
+class Solution {
+    public int majorityElement(int[] nums) {
+       int n = nums.length;
+       for(int i = 0; i < n; i++) {
+        int count = 0;
+        for(int j = 0; j < n; j++) {
+            if(nums[i] == nums[j]){
+                count++;
+            }    
+        }
+        if(count > n / 2){
+            return nums[i];
+        }
+       } 
+       return -1;
+    }
+}
+
+Better 
+class Solution {
+    public int majorityElement(int[] nums) {
+       Arrays.sort(nums);
+       int n = nums.length;
+       return nums[n/2]; 
+    }
+}
+
+Optimal 
+class Solution {
+    public int majorityElement(int[] nums) {
+        int candidate = 0;
+        int vote = 0;
+
+        for(int i = 0; i < nums.length; i++) {
+            if(vote == 0) {
+                candidate = nums[i];
+                vote = 1;
+            } else if(nums[i] == candidate){
+                vote++;
+            }
+            else {
+                vote--;
+            }
+        }
+        return candidate;
+    }
+}
+
+Question - 3
+Missing Number 
+Leetcode -- 268
+Brute 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+
+        for(int i = 0; i <= n ; i++){
+            boolean found = false;
+            for(int j = 0; j < n; j++){
+                if(nums[j] == i){
+                    found = true;
+                    break;
+                }
+            }
+            if(!found){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+
+Better 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        boolean[] present = new boolean[n + 1];
+
+        for(int i = 0; i < n; i++) {
+            present[nums[i]] = true;
+        }
+        for(int i = 0; i <= n; i++) {
+            if(!present[i]){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+
+Optimal 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        int maxSum = (n * (n + 1)) / 2;
+        int sum = 0;
+        for(int i = 0; i < n; i++) {
+            sum = sum + nums[i];
+        }
+        return maxSum - sum;
+    }
+}
+
+Question - 4
+Trapping Rain water 
+Leetcode 42 
+class Solution {
+    public int trap(int[] height) {
+        int n = height.length;
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        prefix[0] = height[0];
+        suffix[n-1] = height[n-1];
+
+        for(int i = 1; i < n; i++) {
+            prefix[i] = Math.max(height[i], prefix[i - 1]);
+        }
+        for(int i = n - 2; i >= 0; i--){
+            suffix[i] = Math.max(height[i], suffix[i +1]);
+        }
+        int waterlogged = 0;
+        for(int i = 0; i < n; i++){
+          waterlogged +=  Math.min(prefix[i], suffix[i]) - height[i];
+        }
+        return waterlogged;
+    }
+}
+
+Question - 5
+Longest Consecutive sequence 
+Leetcode 128 
+Brute 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        for(int i = 0; i < nums.length; i++) {
+            int current = nums[i];
+            int length = 1;
+
+            while(true){
+                boolean found = false;
+                for(int j = 0; j < nums.length; j++){
+                    if(nums[j] == current + 1){
+                        found = true;
+                        break;
+                    }
+                }
+                if(found){
+                    current++;
+                    length++;
+                } else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+
+Better 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        Arrays.sort(nums);
+        int length = 1;
+        int longest = 1;
+
+        for(int i = 1; i < nums.length; i++) {
+            if(nums[i] == nums[ i - 1]){
+                continue;
+            }
+            if(nums[i] == nums[i - 1] + 1){
+                length++;
+            } else {
+                length = 1;
+            }
+            longest = Math.max(length, longest);
+        }
+        return longest;
+    }
+}
+
+Optimal 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        if(n == 0) return 0;
+        Set<Integer> set = new HashSet<>();
+        int longest = 1;
+        for(int i = 0; i < nums.length; i++) {
+            set.add(nums[i]);
+        } 
+        for(int it : set) {
+            if(!set.contains(it - 1)) {
+                int x = it;
+                int length = 1;
+
+                while(set.contains(x + 1)){
+                    x = x + 1;
+                    length++;
+                } 
+                longest = Math.max(longest, length);
+            }
+            
+        }
+        return longest;
+    }
+}
+
+Question - 6
+Valid anagram
+Leetcode 242
+Brute 
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] arr1 = s.toCharArray();
+        char[] arr2 = t.toCharArray();
+
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+
+        if(Arrays.equals(arr1, arr2)){
+            return true;
+        }
+        return false;
+    }
+}
+
+Optimal 
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int[] freq = new int[26];
+        if(s.length() != t.length()){
+            return false;
+        }
+        for(int i = 0; i < s.length(); i++){
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+        for(int i = 0; i < freq.length; i++) {
+            if(freq[i] != 0){
+                return false;
+            }
+        }
+        return true;
+    }
+}

@@ -203,23 +203,63 @@ class Solution {
 Question - 8 
 Remove duplicates from the LL I
 LeetCode - 83
-
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        if(head == null || head.next == null){
-            return head;
-        }
-        ListNode temp = head;
 
-        while(temp != null && temp.next != null){
-            
-            if(temp.val == temp.next.val){
-                temp.next = temp.next.next;
-            }
-            else{
-                temp = temp.next;
-            }
+        if(head == null){
+            return null;
         }
+
+        ListNode prev = head;
+        ListNode temp = head.next;
+
+        while(temp != null) {
+            if(temp.val == prev.val) {
+                temp = temp.next;
+                continue;
+            }
+            prev.next = temp;
+            prev = temp;
+            temp = temp.next;
+        }
+        prev.next = null;
         return head;
+    }
+}
+
+Question - 9 
+Intersection of Two LL 
+Leetcode 160
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode Modiji = headA;
+        ListNode RahulBhai = headB;
+
+        while(Modiji != RahulBhai){
+            Modiji = (Modiji == null) ? headB : Modiji.next;
+            RahulBhai = (RahulBhai == null) ?headA : RahulBhai.next;
+        }
+        return Modiji;
     }
 }
