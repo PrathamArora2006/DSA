@@ -1,6 +1,15 @@
-Question - 1
-Remove Nth node from End of LL 
-Leetcode 19
+# Day 4 - Linked Lists & Stacks
+
+## Question 1: Remove Nth Node From End of List (LeetCode 19)
+
+### Dummy Node + Two Pointers
+
+Uses a `dummy` node before `head` and advances `ptr2` by `n` steps. Then moves `ptr1` and `ptr2` together until `ptr2` reaches the tail, placing `ptr1` right before the node to remove.
+
+- **Time Complexity:** `O(L)` where `L` is the number of nodes in the list - single pass.
+- **Space Complexity:** `O(1)` - constant extra pointers.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -34,10 +43,20 @@ class Solution {
         return dummy.next;
     }
 }
+```
 
-Question - 2
-Merge Two Sorted LL 
-Leetcode - 21
+---
+
+## Question 2: Merge Two Sorted Lists (LeetCode 21)
+
+### Iterative Merge with Dummy Head
+
+Builds the merged list by comparing the heads of `list1` and `list2`, appending the smaller node to `curr`, and attaching whichever list remains non-null at the end.
+
+- **Time Complexity:** `O(m + n)` where `m` and `n` are the lengths of `list1` and `list2`.
+- **Space Complexity:** `O(1)` - reuses existing nodes with only a dummy head.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -74,10 +93,20 @@ class Solution {
         return tempList.next;
     }
 }
+```
 
-Question - 3
-Reverse a LL II 
-Leetcode - 92
+---
+
+## Question 3: Reverse Linked List II (LeetCode 92)
+
+### Sublist In-Place Reversal
+
+Advances `leftPrev` and `curr` to position `left`, reverses `right - left + 1` nodes in-place, and reconnects `leftPrev.next` to the new sublist head (`prev`) and `subListHead.next` to the remaining list (`curr`).
+
+- **Time Complexity:** `O(n)` - single pass through the list.
+- **Space Complexity:** `O(1)` - in-place pointer updates.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -114,10 +143,20 @@ class Solution {
         return dummy.next;
     }
 }
+```
 
-Question - 4
-Remove Duplicates from LL II 
-Leetcode 82
+---
+
+## Question 4: Remove Duplicates from Sorted List II (LeetCode 82)
+
+### Dummy Node + Skip Duplicate Runs
+
+Uses a `dummy` node and `prev` pointer. Whenever `head` starts a run of duplicate values, skips the entire run and sets `prev.next = head.next`; otherwise advances `prev`.
+
+- **Time Complexity:** `O(n)` - each node is visited once.
+- **Space Complexity:** `O(1)` - constant extra pointers.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -148,10 +187,20 @@ class Solution {
         return dummy.next;
     }
 }
+```
 
-Question - 5
-Valid Paranthese 
-LeetCode 20 
+---
+
+## Question 5: Valid Parentheses (LeetCode 20)
+
+### Stack Matching
+
+Pushes the expected closing bracket onto a `Stack` whenever an opening bracket is encountered; for closing brackets, checks that the stack is non-empty and the top matches.
+
+- **Time Complexity:** `O(n)` - single pass over the characters of `s`.
+- **Space Complexity:** `O(n)` - stack stores up to `n` characters in the worst case.
+
+```java
 class Solution {
     public boolean isValid(String s) {
         Stack<Character> st = new Stack<>();
@@ -172,10 +221,20 @@ class Solution {
         return st.isEmpty();
     }
 }
+```
 
-Question - 6 
-Next Greater Element 
-GFG
+---
+
+## Question 6: Next Greater Element (GFG)
+
+### Monotonic Decreasing Stack (Right to Left)
+
+Traverses `arr` from right to left, popping elements smaller than or equal to `arr[i]` so the stack top (if non-empty) holds the next greater element to the right, then pushes `arr[i]`.
+
+- **Time Complexity:** `O(n)` - each element is pushed and popped at most once.
+- **Space Complexity:** `O(n)` - stack and result `ArrayList` of size `n`.
+
+```java
 class Solution {
     public ArrayList<Integer> nextLargerElement(int[] arr) {
         // code here
@@ -198,10 +257,20 @@ class Solution {
         return ans;
     }
 }
+```
 
-Question - 7 
-Remove All adjacent Duplicates in String 
-Leetcode 1047
+---
+
+## Question 7: Remove All Adjacent Duplicates In String (LeetCode 1047)
+
+### Stack Deduplication
+
+Scans each character of `s`: if it matches the stack top, pops the top (canceling the adjacent pair); otherwise pushes the character. Reverses the popped characters to form the final string.
+
+- **Time Complexity:** `O(n)` - single pass through `s` and building the result.
+- **Space Complexity:** `O(n)` - stack and `StringBuilder` of up to `n` characters.
+
+```java
 class Solution {
     public String removeDuplicates(String s) {
         Stack<Character> st = new Stack<>();
@@ -219,10 +288,20 @@ class Solution {
         return result.reverse().toString();
     }
 }
+```
 
-Question - 8 
-Asteriod Collision 
-LeetCode 735
+---
+
+## Question 8: Asteroid Collision (LeetCode 735)
+
+### Stack Simulation
+
+Processes asteroids left to right: right-moving asteroids (`> 0`) are pushed directly; left-moving asteroids (`< 0`) pop smaller positive asteroids from the stack until destroyed, neutralized by an equal-size asteroid, or surviving.
+
+- **Time Complexity:** `O(n)` - each asteroid is pushed and popped at most once.
+- **Space Complexity:** `O(n)` - stack storing surviving asteroids.
+
+```java
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
         int n = asteroids.length;
@@ -251,3 +330,4 @@ class Solution {
         return result;
     }
 }
+```

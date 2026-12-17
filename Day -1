@@ -1,7 +1,15 @@
-Question - 1 
-Leetcode 283 
-Move zeroes 
-Brute force 
+# Day 1 - Arrays
+
+## Question 1: Move Zeroes (LeetCode 283)
+
+### Brute Force
+
+Uses an auxiliary array `temp` to collect all non-zero elements in order, leaving trailing indices as `0` by default, then copies `temp` back into `nums`.
+
+- **Time Complexity:** `O(n)` - two linear passes over `nums`.
+- **Space Complexity:** `O(n)` - extra array `temp` of size `n`.
+
+```java
 class Solution {
     public void moveZeroes(int[] nums) {
         int[] temp = new int[nums.length];
@@ -18,8 +26,16 @@ class Solution {
         }
     }
 }
+```
 
-Optimal Approach 
+### Optimal Approach
+
+Uses a two-pointer in-place swap: `j` tracks the position for the next non-zero element, and whenever `nums[i]` is non-zero, it swaps `nums[i]` with `nums[j]` (if `i != j`) and increments `j`.
+
+- **Time Complexity:** `O(n)` - single pass through `nums`.
+- **Space Complexity:** `O(1)` - in-place swaps with constant extra space.
+
+```java
 class Solution {
     public void moveZeroes(int[] nums) {
         int j = 0;
@@ -35,11 +51,20 @@ class Solution {
         }
     }
 }
+```
 
-Question 2 
-Contains Duplicates 
-Leetcode 217 
-Brute force 
+---
+
+## Question 2: Contains Duplicate (LeetCode 217)
+
+### Brute Force
+
+Checks every pair `(i, j)` with `j > i` to see if any two elements are equal.
+
+- **Time Complexity:** `O(n^2)` - nested loops comparing all pairs.
+- **Space Complexity:** `O(1)` - no extra data structures used.
+
+```java
 class Solution {
     public boolean containsDuplicate(int[] nums) {
         int n = nums.length;
@@ -53,8 +78,16 @@ class Solution {
         return false;
     }
 }
+```
 
-Better 
+### Better Approach
+
+Sorts `nums` first so any duplicate values become adjacent, then checks consecutive elements in a single pass.
+
+- **Time Complexity:** `O(n log n)` - dominated by `Arrays.sort(nums)`.
+- **Space Complexity:** `O(1)` auxiliary (or `O(log n)` / `O(n)` depending on the underlying sort implementation).
+
+```java
 class Solution {
     public boolean containsDuplicate(int[] nums) {
       Arrays.sort(nums);
@@ -67,8 +100,16 @@ class Solution {
       return false;
     }
 }
+```
 
-Optimal 
+### Optimal Approach
+
+Inserts elements into a `HashSet` one by one; `hashset.add(nums[i])` returns `false` if the value is already present.
+
+- **Time Complexity:** `O(n)` - average `O(1)` lookup/insertion per element.
+- **Space Complexity:** `O(n)` - storing up to `n` elements in the `HashSet`.
+
+```java
 class Solution {
     public boolean containsDuplicate(int[] nums) {
         Set<Integer> hashset = new HashSet<>();
@@ -80,11 +121,20 @@ class Solution {
         return false;
     }
 }
+```
 
-Question 3 
-Rotate Array by K 
-Leetcode 189 
-Brute fore 
+---
+
+## Question 3: Rotate Array by K (LeetCode 189)
+
+### Brute Force
+
+Rotates the array right by 1 position `k % n` times by saving the last element and shifting all preceding elements one step to the right.
+
+- **Time Complexity:** `O(n * (k % n))` - up to `O(n^2)` in the worst case when `k` is proportional to `n`.
+- **Space Complexity:** `O(1)` - in-place shifts.
+
+```java
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
@@ -101,8 +151,16 @@ class Solution {
         }
     }
 }
+```
 
-Optimal Appraoch 
+### Optimal Approach
+
+Uses the three-step reversal algorithm: reverse the entire array, reverse the first `k` elements, then reverse the remaining `n - k` elements.
+
+- **Time Complexity:** `O(n)` - each element is swapped at most twice across the three reversals.
+- **Space Complexity:** `O(1)` - in-place reversal using two pointers.
+
+```java
 class Solution {
     public void rotate(int[] nums, int k) {
 
@@ -125,11 +183,20 @@ class Solution {
         }
     }
 }
+```
 
-Question - 4
-Product of array except self
-leetcode -- 238
-Brute force 
+---
+
+## Question 4: Product of Array Except Self (LeetCode 238)
+
+### Brute Force
+
+For each index `i`, multiplies all elements `nums[j]` where `j != i` to compute `ans[i]`.
+
+- **Time Complexity:** `O(n^2)` - nested loops over `nums`.
+- **Space Complexity:** `O(1)` auxiliary (excluding the output array `ans`).
+
+```java
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
@@ -147,8 +214,16 @@ class Solution {
 
     }
 }
+```
 
-Optimal 
+### Optimal Approach
+
+Precomputes `prefix[i]` (product of all elements before `i`) and `suffix[i]` (product of all elements after `i`), then sets `ans[i] = prefix[i] * suffix[i]` without using division.
+
+- **Time Complexity:** `O(n)` - three linear passes over arrays of size `n`.
+- **Space Complexity:** `O(n)` - extra `prefix` and `suffix` arrays of size `n`.
+
+```java
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
@@ -170,11 +245,20 @@ class Solution {
         return ans;
     }
 }
+```
 
-Question - 5
-Sort 0s, 1s, 2s
-Leetcode -- 75
-Brute Force
+---
+
+## Question 5: Sort 0s, 1s, 2s (LeetCode 75)
+
+### Brute Force (Counting)
+
+Counts the occurrences of `0`, `1`, and `2` in one pass, then overwrites `nums` with the counted number of `0`s, `1`s, and `2`s in a second pass.
+
+- **Time Complexity:** `O(n)` - two linear passes over `nums`.
+- **Space Complexity:** `O(1)` - only three counter variables used.
+
+```java
 class Solution {
     public void sortColors(int[] nums) {
         int count0 = 0;
@@ -202,8 +286,16 @@ class Solution {
         }
     }
 }
+```
 
-Optimal Approach 
+### Optimal Approach (Dutch National Flag Algorithm)
+
+Maintains three pointers (`start`, `middle`, `end`) to partition the array into `0`s, `1`s, and `2`s in a single pass by swapping `0`s to the front and `2`s to the back.
+
+- **Time Complexity:** `O(n)` - single pass where `middle` and `end` converge.
+- **Space Complexity:** `O(1)` - in-place swaps with constant extra space.
+
+```java
 class Solution {
     public void sortColors(int[] nums) {
         int start = 0;
@@ -228,3 +320,4 @@ class Solution {
         }
     }
 }
+```

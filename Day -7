@@ -1,0 +1,197 @@
+# Day 7 - Recursion & Backtracking
+
+## Question 1: Subsets (LeetCode 78)
+
+### Backtracking
+
+Builds all subsets by adding a copy of `subList` at every recursive state, then iterating from `index` to `nums.length - 1` to pick `nums[i]`, recurse on `i + 1`, and backtrack by removing the last element.
+
+- **Time Complexity:** `O(n * 2^n)` - `2^n` subsets, each taking up to `O(n)` to copy into `ans`.
+- **Space Complexity:** `O(n)` auxiliary (recursion stack and `subList`), excluding `O(n * 2^n)` for the output list.
+
+```java
+class Solution {
+
+    public static void subsetFunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList){
+        // adding the sublist into the ans list
+        ans.add(new ArrayList<>(subList));
+        for(int i = index; i < nums.length; i++) {
+            // adding the current data into the sublist
+            subList.add(nums[i]);
+            // calling a recursive call for the complete array 
+            subsetFunc(nums, ans, i + 1, subList);
+            // backtracking to check the notpick posibility means removing the last data
+            subList.remove(subList.size() - 1);
+        }
+    }
+
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        subsetFunc(nums, ans, 0, new ArrayList<>());
+        return ans;
+    }
+}
+```
+
+---
+
+## Question 2: Subsets II (LeetCode 90)
+
+### Backtracking with Duplicate Skipping
+
+Sorts `nums` first so duplicates are adjacent, then uses backtracking and skips `nums[i] == nums[i - 1]` when `i > index` to avoid generating duplicate subsets at the same recursion level.
+
+- **Time Complexity:** `O(n * 2^n)` - sorting is `O(n log n)`, plus up to `2^n` unique subsets copied in `O(n)` each.
+- **Space Complexity:** `O(n)` auxiliary (recursion stack and `subList`), excluding the output list.
+
+```java
+class Solution {
+
+    public static void subsetFunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList) {
+
+        ans.add(new ArrayList<>(subList));
+
+        for (int i = index; i < nums.length; i++) {
+
+            if(i > index && nums[i] == nums[i - 1]){
+                continue;
+            }
+
+            subList.add(nums[i]);
+
+            subsetFunc(nums, ans, i + 1, subList);
+
+            subList.remove(subList.size() - 1);
+
+        }
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+        subsetFunc(nums, ans, 0, new ArrayList<>());
+        return ans;
+    }
+}
+```
+
+---
+
+## Question 3: Coin Change (LeetCode 322)
+
+### TLE Approach (Plain Recursion)
+
+Tries every coin denomination at each step to reduce `amount` and takes the minimum coin count across all valid recursive paths, returning `-1` if `amount` cannot be formed.
+
+- **Time Complexity:** `O(k^amount)` worst case where `k = coins.length` - exponential branching without memoization.
+- **Space Complexity:** `O(amount)` - maximum recursion depth when subtracting the smallest coin (`1`).
+
+```java
+class Solution {
+
+    public static int minCoins(int[] coins, int amount) {
+        // base condition 
+        if(amount == 0) return 0;
+        if(amount < 0) return Integer.MAX_VALUE;
+        // choice diagram 
+        int minimum = Integer.MAX_VALUE;
+        for (int i = 0; i < coins.length; i++) {
+            int NumberOfRecursiveCall = minCoins(coins, amount - coins[i]);
+
+            if (NumberOfRecursiveCall != Integer.MAX_VALUE) {
+                minimum = Math.min(NumberOfRecursiveCall + 1, minimum);
+            }
+        }
+        return minimum;
+    }
+
+    public int coinChange(int[] coins, int amount) {
+            int NumberOfRecursiveCall = minCoins(coins, amount);
+            return (NumberOfRecursiveCall == Integer.MAX_VALUE) ? -1 : NumberOfRecursiveCall;
+    }
+}
+```
+
+---
+
+## Question 4: Combination Sum (LeetCode 39)
+
+### Backtracking (Unlimited Reuse per Candidate)
+
+At each `index`, either picks `candidates[index]` and stays at `index` (since each candidate can be reused) while subtracting from `target`, or backtracks and moves to `index + 1` without picking.
+
+- **Time Complexity:** `O(2^(T / M))` worst case where `T = target` and `M = min(candidates)` - exponential search over valid combinations.
+- **Space Complexity:** `O(T / M)` auxiliary - recursion depth and `subList` length bounded by `T / M`.
+
+```java
+class Solution {
+    public static void recursiveFunc(int[] candidates, int target, int index, List<List<Integer>> ans,
+            List<Integer> subList) {
+        // base condition 
+
+        if (target == 0) {
+            ans.add(new ArrayList<>(subList));
+            return;
+        }
+
+        if (index == candidates.length || target < 0) {
+            return;
+        }
+
+        // choice diagram 
+        // pick the first data u r standing on 
+        subList.add(candidates[index]);
+        // subtract it value from target and keep doing this thing
+        recursiveFunc(candidates, target - candidates[index], index, ans, subList);
+        // then backtrack to check other possibility
+        subList.remove(subList.size() - 1);
+        // move to the next index
+        recursiveFunc(candidates, target, index + 1, ans, subList);
+    }
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        recursiveFunc(candidates, target, 0, ans, new ArrayList<>());
+        return ans;
+    }
+}
+```
+
+---
+
+## Question 5: Rat in a Maze (Reachability)
+
+### Recursive Grid Search (Right / Down)
+
+Checks if a rat starting at `(0, 0)` can reach `(n - 1, m - 1)` moving only right (`col + 1`) or down (`row + 1`), returning `false` on out-of-bounds or blocked cells (`maze[row][col] == 1`).
+
+- **Time Complexity:** `O(2^(n + m))` - at each cell, branches into two directions (right and down) without memoization.
+- **Space Complexity:** `O(n + m)` - maximum recursion depth along a path from `(0, 0)` to `(n - 1, m - 1)`.
+
+```java
+public class Main
+{
+    public static boolean ratInMaze(int[][] maze, int n, int m, int row, int col) {
+        // blocked cells 
+        if(row >= n || col >= m || maze[row][col] == 1){
+            return false;
+        }
+        // base condition 
+        if(row == n - 1 && col == m - 1){
+            return true;
+        }
+        // moving right / down
+        return ratInMaze(maze, n, m, row, col + 1) || ratInMaze(maze, n, m, row + 1, col);
+    }
+    
+	public static void main(String[] args) {
+		int[][] maze = {
+		    {0,0,0,0},
+		    {0,1,0,0},
+		    {0,1,1,0},
+		    {0,0,0,1}
+		};
+		System.out.println(ratInMaze(maze, maze.length, maze[0].length, 0,0));
+	}
+}
+```

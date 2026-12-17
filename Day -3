@@ -1,7 +1,15 @@
-Question - 1
-LeetCode 796
-Rotate String 
-Brute Force
+# Day 3 - Strings & Linked Lists
+
+## Question 1: Rotate String (LeetCode 796)
+
+### Brute Force
+
+Generates every possible rotation `s.substring(i) + s.substring(0, i)` for each split index `i` and checks if it equals `goal`.
+
+- **Time Complexity:** `O(n^2)` - `n` rotations, each taking `O(n)` to build and compare strings.
+- **Space Complexity:** `O(n)` - temporary `rotated` string created on each iteration.
+
+```java
 class Solution {
     public boolean rotateString(String s, String goal) {
         for(int i = 0; i < s.length(); i++) {
@@ -13,8 +21,16 @@ class Solution {
         return false;
     }
 }
+```
 
-Optimal 
+### Optimal Approach
+
+Verifies both strings have the same length, then checks whether `goal` is a substring of `s + s` (which contains all rotations of `s`).
+
+- **Time Complexity:** `O(n)` average (or `O(n^2)` worst case depending on `String.contains` implementation).
+- **Space Complexity:** `O(n)` - concatenated string `doubleS` of length `2n`.
+
+```java
 class Solution {
     public boolean rotateString(String s, String goal) {
 
@@ -26,11 +42,20 @@ class Solution {
         return doubleS.contains(goal);
     }
 }
+```
 
-Question - 2
-Leetcode 392
-Is Subsequence 
-Optimal
+---
+
+## Question 2: Is Subsequence (LeetCode 392)
+
+### Optimal Approach
+
+Uses two pointers (`first` on `s`, `second` on `t`). Advances `first` only when characters match and always advances `second`; returns `true` if `first` reaches `s.length()`.
+
+- **Time Complexity:** `O(n)` where `n = t.length()` - single pass through `t`.
+- **Space Complexity:** `O(1)` - two integer pointers.
+
+```java
 class Solution {
     public boolean isSubsequence(String s, String t) {
         int first = 0;
@@ -45,10 +70,20 @@ class Solution {
         return first == s.length();
     }
 }
+```
 
-Question - 3
-Reverse a LL 
-Leetcode - 206
+---
+
+## Question 3: Reverse a Linked List (LeetCode 206)
+
+### Iterative Pointer Reversal
+
+Iterates through the list with `prev` and `curr`, saving `curr.next`, redirecting `curr.next` to `prev`, and advancing both pointers until `curr` is `null`.
+
+- **Time Complexity:** `O(n)` - visits each node once.
+- **Space Complexity:** `O(1)` - in-place pointer manipulation.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -73,10 +108,20 @@ class Solution {
         return prev;
     }
 }
+```
 
-Question - 4
-Middle of LL 
-Leetcode 876
+---
+
+## Question 4: Middle of the Linked List (LeetCode 876)
+
+### Slow and Fast Pointers
+
+Moves `slow` one step and `fast` two steps at a time. When `fast` reaches the end of the list, `slow` is at the middle node (second middle for even-length lists).
+
+- **Time Complexity:** `O(n)` - single traversal of the list.
+- **Space Complexity:** `O(1)` - two pointer references.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -99,10 +144,20 @@ class Solution {
         return slow;
     }
 }
+```
 
-Question - 5
-LinkedList Cycle 1 
-Leetcode 141
+---
+
+## Question 5: Linked List Cycle I (LeetCode 141)
+
+### Floyd's Cycle Detection (Tortoise and Hare)
+
+Advances `slow` by 1 node and `fast` by 2 nodes. If a cycle exists, `fast` will eventually meet `slow`; if `fast` reaches `null`, there is no cycle.
+
+- **Time Complexity:** `O(n)` - at most `O(n)` steps before meeting or reaching `null`.
+- **Space Complexity:** `O(1)` - two pointer references.
+
+```java
 /**
  * Definition for singly-linked list.
  * class ListNode {
@@ -129,10 +184,20 @@ public class Solution {
         return false;
     }
 }
+```
 
-Question - 6 
-LinkedList Cycle II
-Leetcode 142
+---
+
+## Question 6: Linked List Cycle II (LeetCode 142)
+
+### Floyd's Cycle Detection + Entry Point
+
+First detects a cycle using `slow` and `fast`. Once they meet, resets `slow` to `head` and advances both `slow` and `fast` one step at a time; their next meeting point is the cycle start node.
+
+- **Time Complexity:** `O(n)` - linear traversal for detection and finding the entry node.
+- **Space Complexity:** `O(1)` - constant pointer variables.
+
+```java
 /**
  * Definition for singly-linked list.
  * class ListNode {
@@ -165,10 +230,20 @@ public class Solution {
         return null;
     }
 }
+```
 
-Question - 7 
-Delete Middle of LL 
-Leetcode 2095 
+---
+
+## Question 7: Delete the Middle Node of a Linked List (LeetCode 2095)
+
+### Slow, Fast, and Prev Pointers
+
+Handles empty or single-node lists by returning `null`. Uses `slow` and `fast` to locate the middle node while `prev` trails `slow` by one node, then bypasses `slow` via `prev.next = slow.next`.
+
+- **Time Complexity:** `O(n)` - single pass to find and remove the middle node.
+- **Space Complexity:** `O(1)` - constant extra pointers.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -199,10 +274,20 @@ class Solution {
         return head;
     }
 }
+```
 
-Question - 8 
-Remove duplicates from the LL I
-LeetCode - 83
+---
+
+## Question 8: Remove Duplicates from Sorted List (LeetCode 83)
+
+### Two-Pointer In-Place Deduplication
+
+Keeps `prev` at the last unique node and advances `temp` through subsequent nodes, linking `prev.next` only when `temp.val != prev.val` and terminating with `prev.next = null`.
+
+- **Time Complexity:** `O(n)` - single traversal of the sorted list.
+- **Space Complexity:** `O(1)` - in-place pointer updates.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -236,10 +321,20 @@ class Solution {
         return head;
     }
 }
+```
 
-Question - 9 
-Intersection of Two LL 
-Leetcode 160
+---
+
+## Question 9: Intersection of Two Linked Lists (LeetCode 160)
+
+### Two-Pointer Path Switching
+
+Traverses `headA` and `headB` with two pointers (`Modiji` and `RahulBhai`). When either pointer reaches `null`, it redirects to the other list's head so both travel `lenA + lenB` steps and meet at the intersection node (or `null`).
+
+- **Time Complexity:** `O(m + n)` where `m` and `n` are the lengths of the two lists.
+- **Space Complexity:** `O(1)` - only two pointer references.
+
+```java
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -263,3 +358,4 @@ public class Solution {
         return Modiji;
     }
 }
+```
